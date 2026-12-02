@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #080808;
+  --bg-card: #101010;
+  --text-primary: #ffffff;
+  --text-secondary: #bcbcbe;
+  --text-muted: #8a8a8e;
+  --accent-primary: #ee7f20;
+  --accent-secondary: #f28a2a;
+  --accent-deep: #ec7a1c;
+  --accent-peach: #f7c69b;
+  --glass-border: rgba(255, 190, 140, 0.16);
+  --u: min(calc(100vw / 1448), calc(100dvh / 1086));
+  --eclipse-h: 100%;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --eclipse-h: min(620px, 76dvh);
+  }
+}
+
+html {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+.font-poppins {
+  font-family: "Poppins", "Inter", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Eclipsio Hero Reference Sizing */
+.hero-headline {
+  font-size: clamp(2.15rem, calc(78.8 * var(--u)), 4.95rem);
+  line-height: 1.04;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .hero-headline {
+    font-size: calc(78.8 * var(--u));
+    line-height: calc(81 * var(--u));
+  }
+}
+
+/* Warm-glass hero badge */
+.eclipse-badge {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 196, 148, 0.11) 0%,
+    rgba(238, 127, 32, 0.05) 55%,
+    rgba(16, 12, 10, 0.58) 100%
+  );
+  border: 1px solid rgba(255, 174, 108, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 194, 0.34),
+    inset 0 -8px 20px rgba(238, 127, 32, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(238, 127, 32, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Primary filled orange gradient button */
+.btn-eclipse-primary {
+  background: linear-gradient(180deg, #f28a2a 0%, #ec7a1c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 224, 0.42),
+    0 10px 28px rgba(236, 122, 28, 0.28);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-eclipse-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 224, 0.55),
+    0 14px 36px rgba(242, 138, 42, 0.46),
+    0 0 24px rgba(238, 127, 32, 0.32);
+  filter: brightness(1.04);
+}
+
+.btn-eclipse-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary pure black button with grey-to-burnt-orange gradient border */
+.btn-eclipse-secondary {
+  position: relative;
+  background:
+    linear-gradient(#000000, #050505) padding-box,
+    linear-gradient(135deg, rgba(168, 168, 174, 0.55) 0%, rgba(120, 92, 70, 0.42) 48%, rgba(236, 122, 28, 0.85) 100%)
+      border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms ease;
+}
+
+.btn-eclipse-secondary:hover {
+  transform: translateY(-2px);
+  background:
+    linear-gradient(#0b0908, #080706) padding-box,
+    linear-gradient(135deg, rgba(215, 215, 220, 0.72) 0%, rgba(238, 127, 32, 0.75) 55%, #f28a2a 100%)
+      border-box;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(238, 127, 32, 0.22);
+}
+
+.btn-eclipse-secondary:active {
+  transform: translateY(0);
+}
+
+/* Eclipsio glass marquee strip */
+.eclipse-marquee-strip {
+  width: min(100%, calc(892 * var(--u)));
+  min-width: min(100%, 310px);
+  height: clamp(46px, calc(56 * var(--u)), 58px);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 190, 140, 0.2);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(10, 10, 10, 0.55) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 212, 0.22),
+    0 14px 40px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .eclipse-marquee-strip {
+    width: 100%;
+    height: 48px;
+  }
+}
+
+.eclipse-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 10%,
+    #000000 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 10%,
+    #000000 90%,
+    transparent 100%
+  );
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.eclipse-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 64s linear infinite;
+}
+
+.eclipse-marquee-strip:hover .eclipse-marquee-track,
+.eclipse-marquee-strip:focus-within .eclipse-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Dark glass cards with subtle hover elevation & radial warm edge */
+.eclipse-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 17, 0.92) 0%,
+    rgba(12, 12, 12, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 190, 140, 0.14);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.eclipse-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at 50% 0%,
+    rgba(238, 127, 32, 0.11),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.eclipse-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 138, 42, 0.34);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(238, 127, 32, 0.08);
+}
+
+.eclipse-card:hover::before {
+  opacity: 1;
+}
+
+/* Hero entrance sequence */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.anim-hero-nav {
+  animation: heroFadeIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-hero-badge {
+  animation: heroFadeUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.anim-hero-line-1 {
+  animation: heroFadeUp 640ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.anim-hero-line-2 {
+  animation: heroFadeUp 640ms cubic-bezier(0.16, 1, 0.3, 1) 310ms both;
+}
+
+.anim-hero-role {
+  animation: heroFadeUp 560ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.anim-hero-desc {
+  animation: heroFadeUp 560ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+.anim-hero-cta-1 {
+  animation: heroFadeUp 560ms cubic-bezier(0.16, 1, 0.3, 1) 580ms both;
+}
+
+.anim-hero-cta-2 {
+  animation: heroFadeUp 560ms cubic-bezier(0.16, 1, 0.3, 1) 660ms both;
+}
+
+.anim-hero-marquee {
+  animation: heroFadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 750ms both;
+}
+
+/* Scroll reveal helper */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #f28a2a;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anim-hero-nav,
+  .anim-hero-badge,
+  .anim-hero-line-1,
+  .anim-hero-line-2,
+  .anim-hero-role,
+  .anim-hero-desc,
+  .anim-hero-cta-1,
+  .anim-hero-cta-2,
+  .anim-hero-marquee {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .eclipse-marquee-track {
+    animation: none !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .eclipse-card,
+  .btn-eclipse-primary,
+  .btn-eclipse-secondary {
+    transition: none !important;
+  }
+}

@@ -1,11 +1,35 @@
-<div align="center">
+# Akshit — Eclipse Cybersecurity Portfolio (V2)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A cinematic, dark-minimalist personal portfolio website for **Akshit**, preserving the Eclipsio solar eclipse aesthetic with live GitHub repository integration, verified projects, and Formspree email delivery.
 
-  <h1>Built with AI Studio</h2>
+## Central Configuration
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+All personal details, social profiles, live links, Formspree endpoint, and curated projects live in one file:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+`src/config/portfolioConfig.ts`
 
-</div>
+### 1. Enable Real Contact Form Email Delivery (Formspree)
+1. Create a free form at [formspree.io](https://formspree.io/) configured to deliver submissions to `akshitroot@gmail.com`.
+2. Copy your Formspree form URL (e.g. `https://formspree.io/f/abcd1234`).
+3. Open `src/config/portfolioConfig.ts` and replace `YOUR_FORM_ID` in `contact.formspreeEndpoint`:
+   ```ts
+   formspreeEndpoint: 'https://formspree.io/f/abcd1234',
+   ```
+4. Until `YOUR_FORM_ID` is replaced, the Contact form honestly displays a configuration notice rather than simulating delivery.
+
+### 2. Add Your Resume PDF & Profile Portrait
+- Place your resume PDF at `public/assets/resume.pdf` (downloaded as `Akshit_Resume.pdf`).
+- Place your portrait image at `public/assets/profile.webp`. Until uploaded, the About section displays the illuminated **A Monogram** fallback.
+
+### 3. Live GitHub Integration
+The Projects section fetches public repositories from `https://api.github.com/users/akshitroot/repos?type=owner&sort=updated&per_page=100` (with pagination and temporary session caching), hydrating stars, forks, and updated timestamps onto matching curated projects and surfacing any newly published original repositories while gracefully falling back to local configuration if rate-limited or offline.
+
+## Local Development & Deployment
+
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+The production build outputs to `dist/` using relative paths (`base: './'`) for **Vercel**, **Netlify**, and **GitHub Pages**.
